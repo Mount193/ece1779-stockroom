@@ -1,0 +1,55 @@
+x-api: &api
+  build: .
+  image: inventory-lab:local
+  environment: &api-env
+    PGHOST: db
+    PGDATABASE: inventory
+    PGUSER: inventory
+    PGPASSWORD: ${DB_PASSWORD:?run setup}
+    PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?run setup}
+    SESSION_SECRET: ${SESSION_SECRET:?run setup}
+    DEMO_PASSWORDS: ${DEMO_PASSWORDS:?run setup}
+  depends_on:
+    db:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD","node","-e","fetch('http://127.0.0.1:3000/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+    interval: 5s
+    timeout: 4s
+    retries: 20
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: inventory
+      POSTGRES_DB: inventory
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?run setup}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U inventory -d inventory"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+  api-a:
+    <<: *api
+    restart: unless-stopped
+    environment:
+      <<: *api-env
+      INSTANCE_ID: api-a
+  api-b:
+    <<: *api
+    restart: unless-stopped
+    environment:
+      <<: *api-env
+      INSTANCE_ID: api-b
+  gateway:
+    image: caddy:2-alpine
+    ports: ["127.0.0.1:${APP_PORT:-8080}:80"]
+    volumes: ["./deploy/Caddyfile.local:/etc/caddy/Caddyfile:ro"]
+    depends_on:
+      api-a: {condition: service_healthy}
+      api-b: {condition: service_healthy}
+volumes:
+  pgdata: {}
+
