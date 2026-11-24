@@ -1,0 +1,25 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: inventory
+      POSTGRES_DB: inventory_test
+      POSTGRES_PASSWORD: isolated-test-only
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","inventory","-d","inventory_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  checks:
+    build: .
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: inventory
+      PGPASSWORD: isolated-test-only
+      PGDATABASE: inventory_test
+    depends_on:
+      db: {condition: service_healthy}
+    command: ["npm","test"]
+
