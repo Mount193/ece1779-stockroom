@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stockroom · Inventory</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <main id="login" class="login">
+      <div class="brand"><i></i> Stockroom</div>
+      <h1>Sign in</h1>
+      <form id="loginForm">
+        <label>Username<input name="username" required autocomplete="username" autofocus /></label>
+        <label
+          >Password<input name="password" type="password" required autocomplete="current-password"
+        /></label>
+        <button>Sign in</button>
+      </form>
+      <p id="loginMsg" role="status"></p>
+    </main>
+    <div id="workspace" hidden>
+      <header>
+        <div class="brand"><i></i> Stockroom</div>
+        <div class="identity">
+          <span id="who"></span><button id="logout" class="quiet">Sign out</button>
+        </div>
+      </header>
+      <div class="layout">
+        <aside>
+          <nav id="tabs" aria-label="Workspace">
+            <button data-tab="stock" class="active">Inventory</button
+            ><button data-tab="history">Transaction history</button>
+            <button data-tab="alerts">Stock alerts</button
+            ><button data-tab="manage">Management</button>
+          </nav>
+          <div id="connection" aria-live="polite">Connecting…</div>
+        </aside>
+        <main class="board">
+          <div class="top">
+            <h1 id="title">Inventory</h1>
+            <label>Location<select id="location"></select></label>
+          </div>
+          <p id="msg" role="status" aria-live="polite"></p>
+          <section id="stock">
+            <div class="filters">
+              <label>Find stock<input id="search" placeholder="Name, SKU or product ID" /></label>
+              <label class="check"><input id="lowOnly" type="checkbox" /> Low stock only</label>
+            </div>
+            <div id="stockList"></div>
+            <div class="card">
+              <h2>Record movement</h2>
+              <form id="movement" class="grid">
+                <label>Source stock<select id="stockChoice" required></select></label>
+                <label>Operation<select name="type"></select></label
+                ><label
+                  >Units<input name="quantity" type="number" min="1" step="1" value="1" required
+                /></label>
+                <label id="destLabel" hidden
+                  >Destination<select name="toLocationId"></select
+                ></label>
+                <label id="dirLabel" hidden
+                  >Adjustment<select name="direction">
+                    <option>increase</option>
+                    <option>decrease</option>
+                  </select></label
+                >
+                <label>Reason<input name="reason" maxlength="300" /></label
+                ><button>Record movement</button>
+              </form>
+            </div>
+          </section>
+          <section id="history" hidden><div id="historyList"></div></section>
+          <section id="alerts" hidden>
+            <label
+              >Alert state<select id="alertState">
+                <option value="open">Open</option>
+                <option value="closed">Recovered</option>
+                <option value="all">All</option>
+              </select></label
+            >
+            <div id="alertList"></div>
+          </section>
+          <div id="pager">
+            <button class="quiet" id="prev">Previous</button><span id="page"></span
+            ><button class="quiet" id="next">Next</button>
+          </div>
+          <section id="manage" hidden>
+            <div class="card" id="catalog">
+              <h2>Product catalog</h2>
+              <form id="productForm" class="grid">
+                <label
+                  >Action<select name="action">
+                    <option value="create">Add product</option>
+                    <option value="rename">Rename</option>
+                    <option value="archive">Archive</option>
+                    <option value="restore">Reactivate</option>
+                  </select></label
+                >
+                <label>Existing product<select name="productId"></select></label
+                ><label>SKU<input name="sku" maxlength="50" /></label>
+                <label>Product name<input name="name" maxlength="120" /></label
+                ><button>Save product</button>
+              </form>
+            </div>
+            <div class="card">
+              <h2>Store inventory</h2>
+              <form id="stockForm" class="grid">
+                <label
+                  >Action<select name="action">
+                    <option value="add">Add or reactivate</option>
+                    <option value="threshold">Change threshold</option>
+                    <option value="archive">Archive stock</option>
+                  </select></label
+                >
+                <label>Product<select name="productId"></select></label
+                ><label>Location<select name="locationId"></select></label>
+                <label
+                  >Low-stock threshold<input
+                    name="threshold"
+                    type="number"
+                    min="0"
+                    value="5" /></label
+                ><button>Save stock record</button>
+              </form>
+            </div>
+            <div class="card" id="access">
+              <h2>Store access</h2>
+              <form id="accessForm" class="grid">
+                <label>User<select name="userId"></select></label>
+                <fieldset id="accessLocations"><legend>Allowed locations</legend></fieldset>
+                <button>Save access</button>
+              </form>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
