@@ -42,8 +42,6 @@ Together they make one point: **we do not just deploy the application; we also o
 >
 > For us, the result is better concurrency and better fault tolerance at the API layer.
 
-**中文提示：** 多个门店的员工可能同时使用系统，所以不能只依赖一个 API 容器。Swarm 帮我们分担请求、替换挂掉的容器，并且逐个更新容器。注意这里说的是 **API 层** 的容错，不是整个系统都没有单点故障。
-
 ### What is actually in the repository
 
 | Item | Configuration | Where |
@@ -99,8 +97,6 @@ This is a conceptual diagram, not a claim about the exact production topology. T
 > We also set a memory alert. If memory utilization stays above 80% for five minutes, DigitalOcean sends us an email.
 >
 > That gives us an early warning, so we can investigate before the server runs out of memory and store operations are affected.
-
-**中文提示：** 光保证容器在运行还不够，还要知道服务器是不是快撑不住了。DigitalOcean 的面板提供 CPU、内存、磁盘等指标；我们另外配置了内存超过 80% 并持续 5 分钟的告警。告警只是让我们提前调查，并不会自动修复问题。
 
 ### What is actually configured
 
