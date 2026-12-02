@@ -4,7 +4,7 @@ Stockroom lets staff record sales and deliveries, managers spot low stock, and t
 
 **Team demo:** [Open Stockroom](https://ece1779-stockroom-demo.duckdns.org). Use the credentials from the private team demo guide for the hosted site. Each local installation generates its own passwords.
 
-[Run locally](#run-locally) · [Try the two-browser demo](#try-the-two-browser-demo) · [Run the tests](#run-the-tests) · [Find your part of the code](#team-code-guide) · [Local Swarm](#local-swarm) · [Troubleshooting](#troubleshooting)
+[Run locally](#run-locally) · [Try the two-browser demo](#try-the-two-browser-demo) · [Run the tests](#run-the-tests) · [Find your part of the code](#team-code-guide) · [Local Swarm](#local-swarm) · [Presentation notes](PRESENTATION.md) · [Troubleshooting](#troubleshooting)
 
 ## Run locally
 
