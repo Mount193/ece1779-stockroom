@@ -192,6 +192,14 @@ For a local Swarm rehearsal, use an initialized local manager, run `bash scripts
 
 On each Droplet, `bash scripts/monitor.sh` installs the DigitalOcean monitoring agent if needed and checks its service status. In DigitalOcean, open the Droplet's **Graphs** to inspect CPU, memory and disk trends. To create the team's memory-alert policy on your own resources, authenticate `doctl`, set `DROPLET_IDS` and `ALERT_EMAIL`, and run `bash scripts/cloud-alert.sh` once. Verify the active threshold, window and target Droplet in the provider's alert settings. The inventory application's low-stock alerts measure units at a store and appear in its **Stock alerts** view.
 
+## AI Assistance & Verification (Summary)
+
+We used AI to brainstorm and help implement live inventory updates and role- and store-based access control. One design question was who should receive a stock change. Our API checks each subscriber's session and store access before sending a WebSocket event. The browser then fetches the current balance. We tested delivery between API replicas and checked that changes to a user's permissions affect an open connection. [Integration tests](test/integration.test.js)
+
+AI helped us trace a missed live update on DigitalOcean. Staff could record a receipt, and refreshing the manager’s page showed the correct balance. The AI-suggested check of the **Live** badge established only that the WebSocket had opened. The manager received the initial `ready` message and then nothing when stock changed.
+
+We traced the failure to the old API replicas’ PostgreSQL listeners. A temporary listener inside an API container received `inventory.changed` for transaction **#14**, confirming that PostgreSQL published the event. In `pg_stat_activity`, neither old replica had its expected `inventory-listener-*` session to relay the event to browsers. We replaced the API tasks with `docker service update --force inventory_api` and verified that each new replica had its own `LISTEN inventory_events` session. In the recorded retest, staff entered receipt **#16** and the manager’s Downtown balance rose from **12 to 14** without a refresh. [AI interaction record](ai-session.md)
+
 ## Individual contributions
 
 The project proposal divided responsibility for four parts of Stockroom. The table follows that division of work and links each area to its implementation.
@@ -213,4 +221,12 @@ Keeping sessions and inventory in PostgreSQL lets either API replica serve a sig
 
 ## Video Demo
 
-Recording pending. The team will add the accessible 2–5 minute video link here after recording.
+[Watch the Stockroom demo (4 min 59 sec)](./video_demo.mp4)
+
+| Start | What to watch |
+|---|---|
+| 0:00 | Open the deployed site as a manager and a staff member. The Swarm service list shows two running API replicas, one PostgreSQL task and one Caddy gateway. |
+| 0:47 | Staff receives two units of `CAB-001` at Downtown. The manager's open inventory updates from **12 to 14** without a refresh. The receipt is transaction **#16**. |
+| 1:36 | Both users open `/api/products`. The manager receives the catalog and staff receives `ROLE_FORBIDDEN`, showing that the API enforces the role check. |
+| 2:08 | Trace PostgreSQL's data directory to the attached DigitalOcean Volume and query transaction #16. Swarm then replaces the database task. The new container has a different ID, mounts the same volume and returns the same transaction and balance. The readiness check succeeds and the manager can still see the receipt in transaction history. |
+| 4:38 | Inspect the Droplet's load and memory graphs and discuss the brief interruption when the single database instance restarts. |
