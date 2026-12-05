@@ -6,10 +6,6 @@ The following two exchanges with ChatGPT document how we diagnosed and verified 
 
 ### Prompt
 
-> 只有ready
-
-*English translation.* I only see `ready`.
-
 The manager was looking at the WebSocket messages on the deployed site. Staff had received a transaction number, and manually refreshing the manager's page showed the new balance.
 
 ### AI Response
@@ -39,4 +35,4 @@ The temporary listener was running inside an API container. ChatGPT pointed out 
 
 - Before the restart, `pg_stat_activity` showed neither of the two expected `inventory-listener-*` sessions. The temporary listener could receive events, but it was a separate process from the API listeners serving our browsers. This gave us a reason to restart just the API service.
 - We ran `docker service update --force inventory_api`. Afterward, `pg_stat_activity` showed two dedicated sessions, one for each new replica, both listening on `inventory_events`. This established that the subscriptions had been restored.
-- We checked delivery all the way to the user. Staff recorded receipt **#16** for two units of `CAB-001` at Downtown. The manager's open page changed from **12 to 14** without a refresh. [Video demo, 0:47](./video_demo.mp4)
+- We checked delivery all the way to the user. Staff recorded receipt **#16** for two units of `CAB-001` at Downtown. The manager's open page changed from **12 to 14** without a refresh.
