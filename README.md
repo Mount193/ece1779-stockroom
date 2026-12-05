@@ -4,7 +4,7 @@ Stockroom lets staff record sales and deliveries, managers spot low stock, and t
 
 **Team demo:** [Open Stockroom](https://ece1779-stockroom-demo.duckdns.org). Use the credentials from the private team demo guide for the hosted site. Each local installation generates its own passwords.
 
-[Run locally](#run-locally) · [Try the two-browser demo](#try-the-two-browser-demo) · [Run the tests](#run-the-tests) · [Find your part of the code](#team-code-guide) · [Local Swarm](#local-swarm) · [Presentation notes](PRESENTATION.md) · [Troubleshooting](#troubleshooting)
+[Run locally](#run-locally) · [Try the two-browser demo](#try-the-two-browser-demo) · [Run the tests](#run-the-tests) · [Team code guide](#team-code-guide) · [Local Swarm](#local-swarm) · [Presentation notes](PRESENTATION.md) · [Troubleshooting](#troubleshooting)
 
 ## Run locally
 
@@ -119,7 +119,7 @@ docker compose exec -T db psql -U inventory -d inventory -c \
 
 ## Team code guide
 
-The responsibilities below follow the project proposal. Use them to find the code for your part, review changes with the right teammate, and choose a test that exercises the handoff.
+The responsibilities below follow the project proposal.
 
 ### Mingyu Xie | Backend API, authentication and store access
 
