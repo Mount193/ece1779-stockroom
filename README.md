@@ -164,11 +164,13 @@ On the deployed Swarm manager, the following read-only commands show the running
 
 ```bash
 docker stack services inventory
-docker service ps inventory_api
-docker service ps inventory_db
+docker service ps inventory_api --filter desired-state=running
+docker service ps inventory_db --filter desired-state=running
 ```
 
 The target replica counts are **2 API, 1 PostgreSQL and 1 Caddy**. Compare those targets with the running counts. Swarm routes traffic addressed to the API service to its tasks. Repeated readiness requests can reveal different instance IDs. Task placement can be checked in the `NODE` column.
+
+For a one-command read-only check, run `bash scripts/verify-swarm.sh`. It checks the manager state, expected replica counts, readiness and distinct API instances, then prints the current API tasks. The [operations verification record](docs/operations-verification.md) documents the observed results, the rolling replacement test and the container-failure test.
 
 To reproduce the cloud deployment on your own infrastructure:
 
@@ -190,7 +192,7 @@ For a local Swarm rehearsal, use an initialized local manager, run `bash scripts
 
 ### Monitor host resources
 
-On each Droplet, `bash scripts/monitor.sh` installs the DigitalOcean monitoring agent if needed and checks its service status. In DigitalOcean, open the Droplet's **Graphs** to inspect CPU, memory and disk trends. To create the team's memory-alert policy on your own resources, authenticate `doctl`, set `DROPLET_IDS` and `ALERT_EMAIL`, and run `bash scripts/cloud-alert.sh` once. Verify the active threshold, window and target Droplet in the provider's alert settings. The inventory application's low-stock alerts measure units at a store and appear in its **Stock alerts** view.
+On each Droplet, `bash scripts/monitor.sh` installs the DigitalOcean monitoring agent if needed and checks its service status. Use `bash scripts/monitor.sh --check` for a read-only agent check. In DigitalOcean, open the Droplet's **Insights** to inspect CPU, memory and disk trends. To create the team's memory-alert policy on your own resources, authenticate `doctl`, set `DROPLET_IDS` and `ALERT_EMAIL`, and run `bash scripts/cloud-alert.sh` once. Verify the active threshold, window and target Droplet under **Monitoring -> Resource Alerts**. The inventory application's low-stock alerts measure units at a store and appear in its **Stock alerts** view.
 
 ## AI Assistance & Verification (Summary)
 
@@ -207,7 +209,7 @@ The project proposal divided responsibility for four parts of Stockroom. The tab
 | Team member | Responsibilities | Relevant files |
 |---|---|---|
 | Anojan Sabaratnam | Database schema and transaction history, concurrency control for stock changes, and low-stock detection. | [Database schema](db/001.sql) · [Stock movements and alert rules](src/stock.js) |
-| Harry Guan | Docker containers and the deployment environment, DigitalOcean deployment, Docker Swarm orchestration, and monitoring. | [Local Compose configuration](compose.yaml) · [Swarm stack](stack.yaml) · [Monitoring setup](scripts/monitor.sh) |
+| Harry Guan | Docker containers and the deployment environment, DigitalOcean deployment, Docker Swarm orchestration, and monitoring. | [Local Compose configuration](compose.yaml) · [Swarm stack](stack.yaml) · [Swarm health check](scripts/verify-swarm.sh) · [Monitoring setup](scripts/monitor.sh) · [Verification record](docs/operations-verification.md) |
 | Mingyu Xie | Backend REST APIs for inventory operations, user authentication, and role- and store-based access control. | [Inventory routes](src/routes.js) · [Login and sessions](src/server.js) · [Authorization](src/access.js) |
 | Yuan Zhang | Browser interface for inventory workflows, WebSocket integration, and delivery of real-time notifications to users. | [Browser interface](public/app.js) · [WebSocket event delivery](src/realtime.js) |
 
