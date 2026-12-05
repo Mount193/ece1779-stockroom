@@ -192,7 +192,7 @@ For a local Swarm rehearsal, use an initialized local manager, run `bash scripts
 
 ### Monitor host resources
 
-On each Droplet, `bash scripts/monitor.sh` installs the DigitalOcean monitoring agent if needed and checks its service status. Use `bash scripts/monitor.sh --check` for a read-only agent check. In DigitalOcean, open the Droplet's **Insights** to inspect CPU, memory and disk trends. To create the team's memory-alert policy on your own resources, authenticate `doctl`, set `DROPLET_IDS` and `ALERT_EMAIL`, and run `bash scripts/cloud-alert.sh` once. Verify the active threshold, window and target Droplet under **Monitoring -> Resource Alerts**. The inventory application's low-stock alerts measure units at a store and appear in its **Stock alerts** view.
+On each Droplet, `bash scripts/monitor.sh` installs the DigitalOcean monitoring agent if needed and checks its service status. Use `bash scripts/monitor.sh --check` for a read-only agent check. In DigitalOcean, open the Droplet's **Insights** to inspect CPU, memory and disk trends. To create the team's memory-alert policy on your own resources, authenticate `doctl`, set `DROPLET_IDS` and `ALERT_EMAIL`, and run `bash scripts/cloud-alert.sh` once. Run `bash scripts/cloud-alert.sh --help` for the inputs; the script validates the Droplet IDs, email, threshold and window before calling `doctl`. Verify the active threshold, window and target Droplet under **Monitoring -> Resource Alerts**. The inventory application's low-stock alerts measure units at a store and appear in its **Stock alerts** view.
 
 ## AI Assistance & Verification (Summary)
 
