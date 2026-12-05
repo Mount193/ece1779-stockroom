@@ -1,6 +1,4 @@
-# Stockroom AI Interaction Record
-
-The following two exchanges with ChatGPT document how we diagnosed and verified the fix for missed live inventory updates on DigitalOcean.
+# AI Interaction Record
 
 ## Finding where the live update stopped · December 5, 2026
 
