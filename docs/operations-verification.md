@@ -118,6 +118,20 @@ perform automatic remediation. There is no autoscaling policy. A memory alert
 would tell the operator to inspect the Droplet, the Swarm tasks and the database,
 not to expect the platform to repair the service automatically.
 
+## Automated script tests
+
+The operational scripts have shell tests that use fake `docker`, `curl` and
+`doctl` commands. They do not require a running stack or a DigitalOcean account:
+
+```bash
+bash tests/verify-swarm.test.sh
+bash tests/cloud-alert.test.sh
+```
+
+The Swarm test covers a healthy stack, wrong replica counts, readiness failure,
+non-manager execution and a missing service. The alert test covers Droplet ID,
+email and threshold validation plus the arguments sent to `doctl`.
+
 ## Known limitations
 
 - One database task and one gateway task; only the API tier is replicated.
