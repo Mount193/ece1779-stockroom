@@ -118,6 +118,17 @@ The [test cases](test/integration.test.js) cover the following behaviors.
 | 10–12 | A write on replica A reaches a manager connected to B. The browser can recover current data after reconnecting, and changes to permissions or sessions affect an open connection. |
 | 13 | Replacing an API process preserves the session and transaction and leaves opening balances intact. |
 
+### Run the operations script tests
+
+These tests use fake `docker`, `curl` and `doctl` commands, so they do not need a running Swarm stack or a DigitalOcean account:
+
+```bash
+bash tests/verify-swarm.test.sh
+bash tests/cloud-alert.test.sh
+```
+
+The first covers the Swarm health-check pass and failure paths: replica counts, readiness, non-manager execution and a missing service. The second covers alert input validation: Droplet IDs, email, threshold, window and the arguments passed to `doctl`.
+
 ### Verify database persistence locally
 
 Use the local Compose installation for this check. You will record one stock movement, replace the PostgreSQL container and look up the same movement again. Keep the inventory for that item unchanged during the check so you can compare its current balance as well as its transaction history.
@@ -209,7 +220,7 @@ The project proposal divided responsibility for four parts of Stockroom. The tab
 | Team member | Responsibilities | Relevant files |
 |---|---|---|
 | Anojan Sabaratnam | Database schema and transaction history, concurrency control for stock changes, and low-stock detection. | [Database schema](db/001.sql) · [Stock movements and alert rules](src/stock.js) |
-| Harry Guan | Docker containers and the deployment environment, DigitalOcean deployment, Docker Swarm orchestration, and monitoring. | [Local Compose configuration](compose.yaml) · [Swarm stack](stack.yaml) · [Swarm health check](scripts/verify-swarm.sh) · [Monitoring setup](scripts/monitor.sh) · [Verification record](docs/operations-verification.md) |
+| Harry Guan | Docker containers and the deployment environment, DigitalOcean deployment, Docker Swarm orchestration, and monitoring. | [Local Compose configuration](compose.yaml) · [Swarm stack](stack.yaml) · [Swarm health check](scripts/verify-swarm.sh) · [Operations script tests](tests/) · [Monitoring setup](scripts/monitor.sh) · [Verification record](docs/operations-verification.md) |
 | Mingyu Xie | Backend REST APIs for inventory operations, user authentication, and role- and store-based access control. | [Inventory routes](src/routes.js) · [Login and sessions](src/server.js) · [Authorization](src/access.js) |
 | Yuan Zhang | Browser interface for inventory workflows, WebSocket integration, and delivery of real-time notifications to users. | [Browser interface](public/app.js) · [WebSocket event delivery](src/realtime.js) |
 
